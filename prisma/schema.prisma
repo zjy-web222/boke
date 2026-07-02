@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Profile {
+  id        String   @id @default("default")
+  name      String
+  title     String?
+  bio       String
+  avatarUrl String?
+  email     String?
+  github    String?
+  twitter   String?
+  location  String?
+  updatedAt DateTime @updatedAt
+}
+
+model Note {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String?
+  storagePath String
+  published   Boolean  @default(true)
+  publishedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  tags        String[] @default([])
+
+  @@index([published, publishedAt(sort: Desc)])
+}
